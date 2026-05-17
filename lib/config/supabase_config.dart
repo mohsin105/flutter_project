@@ -1,0 +1,2 @@
+const String supabaseUrl = 'https://fnponofeynclekvoklyk.supabase.co';
+const String supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZucG9ub2ZleW5jbGVrdm9rbHlrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg5NjA2NTMsImV4cCI6MjA5NDUzNjY1M30.BmpChfpvLcTZOjyFN4jUs11p0bXbmuj8BJWQVMXceLk';

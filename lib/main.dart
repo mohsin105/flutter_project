@@ -1,7 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_mohsin_052_63b/home_page.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() {
+import 'config/supabase_config.dart';
+import 'screens/login_screen.dart';
+import 'screens/home_screen.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'https://fnponofeynclekvoklyk.supabase.co',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZucG9ub2ZleW5jbGVrdm9rbHlrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg5NjA2NTMsImV4cCI6MjA5NDUzNjY1M30.BmpChfpvLcTZOjyFN4jUs11p0bXbmuj8BJWQVMXceLk',
+  );
+
   runApp(const MyApp());
 }
 
@@ -12,8 +23,13 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      // theme: ThemeData.light(),
-      home: HomePage(),
+      theme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: Colors.teal,
+      ),
+      home: Supabase.instance.client.auth.currentSession != null
+      ? const HomeScreen()
+      : const LoginScreen(),
     );
   }
 }
